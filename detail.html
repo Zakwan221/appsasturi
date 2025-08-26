@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asturi Report - Rental Details</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 414px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        /* Top Navigation */
+        .top-nav {
+            background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+            color: white;
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-title {
+            font-size: 20px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-around;
+            gap: 5px;
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 8px 12px;
+            border: none;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .nav-btn.active {
+            background: white;
+            color: #2d3748;
+            font-weight: 600;
+        }
+
+        /* Page Content */
+        .page-content {
+            padding: 20px;
+            min-height: calc(100vh - 140px);
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+        }
+
+        .card-header {
+            font-size: 16px;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profit {
+            color: #38a169;
+        }
+
+        .loss {
+            color: #e53e3e;
+        }
+
+        .neutral {
+            color: #4a5568;
+        }
+
+        /* Date Filter */
+        .date-filter {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .date-input {
+            padding: 10px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+        }
+
+        .date-input:focus {
+            border-color: #4299e1;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(66, 153, 225, 0.3);
+        }
+
+        /* Summary Cards */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .summary-value {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .summary-label {
+            font-size: 12px;
+            color: #718096;
+            font-weight: 500;
+        }
+
+        /* Rental Items */
+        .rental-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .rental-item:last-child {
+            border-bottom: none;
+        }
+
+        .rental-info h4 {
+            font-size: 16px;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+
+        .rental-info p {
+            font-size: 12px;
+            color: #718096;
+        }
+
+        .rental-amount {
+            font-size: 16px;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        .status-profit { background: #38a169; }
+        .status-loss { background: #e53e3e; }
+        .status-pending { background: #ecc94b; }
+
+
+
+        /* Period Selector */
+        .period-selector {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 15px;
+            overflow-x: auto;
+            padding: 5px 0;
+        }
+
+        .period-btn {
+            padding: 8px 14px;
+            background: #f1f5f9;
+            color: #64748b;
+            border: none;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            border: 1px solid #e2e8f0;
+        }
+
+        .period-btn.active {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: #718096;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 3px solid #e2e8f0;
+            border-top: 3px solid #4299e1;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Top Navigation -->
+        <div class="top-nav">
+            <div class="nav-title">📊 Asturi Report</div>
+            <div class="nav-buttons">
+                <a href="index.html" class="nav-btn">Summary</a>
+                <a href="detail.html" class="nav-btn active">Details</a>
+                <a href="other.html" class="nav-btn">Amounts</a>
+                <a href="setting.html" class="nav-btn">Settings</a>
+            </div>
+        </div>
+
+        <!-- Page Content -->
+        <div class="page-content">
+            <h1 class="page-title">Rental Property Details</h1>
+
+            <!-- Date Filter Card -->
+            <div class="card">
+                <div class="period-selector">
+                    <button class="period-btn active" onclick="setPeriod('today')">Today</button>
+                    <button class="period-btn" onclick="setPeriod('week')">This Week</button>
+                    <button class="period-btn" onclick="setPeriod('month')">This Month</button>
+                    <button class="period-btn" onclick="setPeriod('quarter')">Quarter</button>
+                    <button class="period-btn" onclick="setPeriod('year')">Year</button>
+                </div>
+                
+                <div class="date-filter">
+                    <input type="date" id="fromDate" class="date-input" value="2025-08-01" placeholder="From Date">
+                    <input type="date" id="toDate" class="date-input" value="2025-08-26" placeholder="To Date">
+                </div>
+                <button class="filter-btn" onclick="filterByDate()">Apply Custom Range</button>
+            </div>
+
+            <!-- Summary Overview -->
+            <div class="card">
+                <div class="card-header">
+                    📈 Period Overview
+                    <span id="periodLabel" style="font-size: 12px; color: #718096;">(Aug 1 - Aug 26, 2025)</span>
+                </div>
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <div class="summary-value profit" id="totalProfit">+RM18,450</div>
+                        <div class="summary-label">Total Profit</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-value loss" id="totalLoss">-RM3,220</div>
+                        <div class="summary-label">Total Loss</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-value neutral" id="totalRevenue">RM21,670</div>
+                        <div class="summary-label">Total Revenue</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-value profit" id="netIncome">+RM15,230</div>
+                        <div class="summary-label">Net Income</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Animation -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Updating rental data...</p>
+            </div>
+
+            <!-- Rental Properties List -->
+            <div class="card">
+                <div class="card-header">
+                    🏢 Rental Properties Performance
+                </div>
+
+                <div class="rental-item">
+                    <div class="rental-info">
+                        <h4><span class="status-indicator status-profit"></span>Rental Lot 74-A, Gebeng</h4>
+                        <p>Industrial Land • 2.5 acres</p>
+                    </div>
+                    <div class="rental-amount">
+                        <div class="profit">+RM3,240</div>
+                    </div>
+                </div>
+
+                <div class="rental-item">
+                    <div class="rental-info">
+                        <h4><span class="status-indicator status-profit"></span>Rental Lot 3/129, Gebeng</h4>
+                        <p>Commercial Plot • 1.8 acres</p>
+                    </div>
+                    <div class="rental-amount">
+                        <div class="profit">+RM2,850</div>
+                    </div>
+                </div>
+
+                <div class="rental-item">
+                    <div class="rental-info">
+                        <h4><span class="status-indicator status-profit"></span>Rental Land, Gebeng</h4>
+                        <p>Mixed Development • 3.2 acres</p>
+                    </div>
+                    <div class="rental-amount">
+                        <div class="profit">+RM4,120</div>
+                    </div>
+                </div>
+
+                <div class="rental-item">
+                    <div class="rental-info">
+                        <h4><span class="status-indicator status-profit"></span>Rental Bangi</h4>
+                        <p>Residential Complex • 45 units</p>
+                    </div>
+                    <div class="rental-amount">
+                        <div class="profit">+RM6,580</div>
+                    </div>
+                </div>
+
+                <div class="rental-item">
+                    <div class="rental-info">
+                        <h4><span class="status-indicator status-profit"></span>Rental Jalan Kuching - Blok 3</h4>
+                        <p>Commercial Building • 12 floors</p>
+                    </div>
+                    <div class="rental-amount">
+                        <div class="profit">+RM2,340</div>
+                    </div>
+                </div>
+
+                <div class="rental-item">
+                    <div class="rental-info">
+                        <h4><span class="status-indicator status-loss"></span>Rental Jalan Kuching - Blok 3A</h4>
+                        <p>Commercial Building • 8 floors</p>
+                    </div>
+                    <div class="rental-amount">
+                        <div class="loss">-RM890</div>
+                    </div>
+                </div>
+
+                <div class="rental-item">
+                    <div class="rental-info">
+                        <h4><span class="status-indicator status-pending"></span>Rental Short Term Rental</h4>
+                        <p>Vacation Properties • 8 units</p>
+                    </div>
+                    <div class="rental-amount">
+                        <div class="profit">+RM1,120</div>
+                    </div>
+                </div>
+
+                <div class="rental-item">
+                    <div class="rental-info">
+                        <h4><span class="status-indicator status-profit"></span>Rental of Equipment</h4>
+                        <p>Construction Equipment • Various</p>
+                    </div>
+                    <div class="rental-amount">
+                        <div class="profit">+RM1,890</div>
+                    </div>
+                </div>
+
+                <div class="rental-item">
+                    <div class="rental-info">
+                        <h4><span class="status-indicator status-loss"></span>Rental Others</h4>
+                        <p>Miscellaneous Properties • Mixed</p>
+                    </div>
+                    <div class="rental-amount">
+                        <div class="loss">-RM1,340</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data for different periods
+        const rentalData = {
+            today: {
+                totalProfit: '+RM720',
+                totalLoss: '-RM150',
+                totalRevenue: 'RM870',
+                netIncome: '+RM570',
+                period: 'Today (Aug 26, 2025)'
+            },
+            week: {
+                totalProfit: '+RM4,850',
+                totalLoss: '-RM890',
+                totalRevenue: 'RM5,740',
+                netIncome: '+RM3,960',
+                period: 'This Week (Aug 20-26, 2025)'
+            },
+            month: {
+                totalProfit: '+RM18,450',
+                totalLoss: '-RM3,220',
+                totalRevenue: 'RM21,670',
+                netIncome: '+RM15,230',
+                period: 'This Month (August 2025)'
+            },
+            quarter: {
+                totalProfit: '+RM52,340',
+                totalLoss: '-RM8,950',
+                totalRevenue: 'RM61,290',
+                netIncome: '+RM43,390',
+                period: 'Q3 2025 (Jul-Sep 2025)'
+            },
+            year: {
+                totalProfit: '+RM198,750',
+                totalLoss: '-RM32,180',
+                totalRevenue: 'RM230,930',
+                netIncome: '+RM166,570',
+                period: 'Year to Date (2025)'
+            }
+        };
+
+        // Generate random rental amounts
+        function generateRandomRentalAmounts() {
+            const rentalItems = document.querySelectorAll('.rental-amount > div');
+            
+            rentalItems.forEach((item, index) => {
+                let randomAmount;
+                let isProfit = Math.random() > 0.3; // 70% chance of profit
+                
+                // Generate different ranges based on property type
+                switch(index) {
+                    case 0: // Lot 74-A
+                        randomAmount = Math.floor(Math.random() * 4000) + 1000;
+                        break;
+                    case 1: // Lot 3/129
+                        randomAmount = Math.floor(Math.random() * 3500) + 1500;
+                        break;
+                    case 2: // Land Gebeng
+                        randomAmount = Math.floor(Math.random() * 5000) + 2000;
+                        break;
+                    case 3: // Bangi
+                        randomAmount = Math.floor(Math.random() * 8000) + 3000;
+                        break;
+                    case 4: // Kuching Blok 3
+                        randomAmount = Math.floor(Math.random() * 3000) + 1000;
+                        break;
+                    case 5: // Kuching Blok 3A
+                        randomAmount = Math.floor(Math.random() * 2000) + 500;
+                        isProfit = Math.random() > 0.6; // Higher chance of loss
+                        break;
+                    case 6: // Short Term
+                        randomAmount = Math.floor(Math.random() * 2000) + 500;
+                        break;
+                    case 7: // Equipment
+                        randomAmount = Math.floor(Math.random() * 2500) + 800;
+                        break;
+                    case 8: // Others
+                        randomAmount = Math.floor(Math.random() * 2000) + 300;
+                        isProfit = Math.random() > 0.5; // 50/50 chance
+                        break;
+                    default:
+                        randomAmount = Math.floor(Math.random() * 2000) + 500;
+                }
+                
+                // Update status indicator
+                const statusIndicator = item.parentElement.parentElement.querySelector('.status-indicator');
+                
+                if (isProfit) {
+                    item.textContent = `+RM${randomAmount.toLocaleString()}`;
+                    item.className = 'profit';
+                    statusIndicator.className = 'status-indicator status-profit';
+                } else {
+                    item.textContent = `-RM${randomAmount.toLocaleString()}`;
+                    item.className = 'loss';
+                    statusIndicator.className = 'status-indicator status-loss';
+                }
+            });
+        }
+
+        // Generate random summary data
+        function generateRandomSummaryData() {
+            const totalProfit = Math.floor(Math.random() * 25000) + 5000;
+            const totalLoss = Math.floor(Math.random() * 8000) + 1000;
+            const totalRevenue = totalProfit + totalLoss;
+            const netIncome = totalProfit - totalLoss;
+            
+            return {
+                totalProfit: `+RM${totalProfit.toLocaleString()}`,
+                totalLoss: `-RM${totalLoss.toLocaleString()}`,
+                totalRevenue: `RM${totalRevenue.toLocaleString()}`,
+                netIncome: netIncome > 0 ? `+RM${netIncome.toLocaleString()}` : `-RM${Math.abs(netIncome).toLocaleString()}`
+            };
+        }
+
+        function setPeriod(period) {
+            // Remove active class from all buttons
+            document.querySelectorAll('.period-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Show loading
+            showLoading();
+            
+            // Update data after delay to simulate loading
+            setTimeout(() => {
+                const data = rentalData[period];
+                document.getElementById('totalProfit').textContent = data.totalProfit;
+                document.getElementById('totalLoss').textContent = data.totalLoss;
+                document.getElementById('totalRevenue').textContent = data.totalRevenue;
+                document.getElementById('netIncome').textContent = data.netIncome;
+                document.getElementById('periodLabel').textContent = `(${data.period})`;
+                
+                hideLoading();
+                animateValues();
+            }, 800);
+        }
+
+        function filterByDate() {
+            const fromDate = document.getElementById('fromDate').value;
+            const toDate = document.getElementById('toDate').value;
+            
+            if (!fromDate || !toDate) {
+                alert('Please select both from and to dates');
+                return;
+            }
+            
+            showLoading();
+            
+            // Simulate API call with random data generation
+            setTimeout(() => {
+                // Generate random summary data
+                const randomSummary = generateRandomSummaryData();
+                document.getElementById('totalProfit').textContent = randomSummary.totalProfit;
+                document.getElementById('totalLoss').textContent = randomSummary.totalLoss;
+                document.getElementById('totalRevenue').textContent = randomSummary.totalRevenue;
+                document.getElementById('netIncome').textContent = randomSummary.netIncome;
+                
+                // Generate random rental amounts
+                generateRandomRentalAmounts();
+                
+                // Update period label with selected dates
+                const fromFormatted = new Date(fromDate).toLocaleDateString('en-US', { 
+                    month: 'short', 
+                    day: 'numeric', 
+                    year: 'numeric' 
+                });
+                const toFormatted = new Date(toDate).toLocaleDateString('en-US', { 
+                    month: 'short', 
+                    day: 'numeric', 
+                    year: 'numeric' 
+                });
+                
+                document.getElementById('periodLabel').textContent = `(${fromFormatted} - ${toFormatted})`;
+                
+                // Remove active class from period buttons
+                document.querySelectorAll('.period-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                hideLoading();
+                animateValues();
+            }, 1000);
+        }
+
+
+
+        function showLoading() {
+            document.getElementById('loading').classList.add('show');
+        }
+
+        function hideLoading() {
+            document.getElementById('loading').classList.remove('show');
+        }
+
+        function animateValues() {
+            // Add subtle animation to show data refresh
+            document.querySelectorAll('.summary-value, .rental-amount > div').forEach(el => {
+                el.style.opacity = '0.5';
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                }, 200);
+            });
+        }
+
+        // Set today's date as default
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            const firstDay = new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString().split('T')[0];
+            
+            document.getElementById('toDate').value = today;
+            document.getElementById('fromDate').value = firstDay;
+        });
+    </script>
+</body>
+</html>

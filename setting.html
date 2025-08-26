@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asturi Report - Settings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 414px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        /* Top Navigation */
+        .top-nav {
+            background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+            color: white;
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-title {
+            font-size: 20px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-around;
+            gap: 5px;
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 8px 12px;
+            border: none;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .nav-btn.active {
+            background: white;
+            color: #2d3748;
+            font-weight: 600;
+        }
+
+        /* Page Content */
+        .page-content {
+            padding: 20px;
+            min-height: calc(100vh - 140px);
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+        }
+
+        .card-header {
+            font-size: 16px;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Settings */
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .setting-label {
+            font-size: 16px;
+            color: #2d3748;
+            font-weight: 500;
+        }
+
+        .setting-value {
+            font-size: 14px;
+            color: #718096;
+        }
+
+        .toggle-switch {
+            width: 50px;
+            height: 25px;
+            background: #cbd5e0;
+            border-radius: 25px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .toggle-switch.active {
+            background: #38a169;
+        }
+
+        .toggle-switch::after {
+            content: '';
+            width: 21px;
+            height: 21px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.3s;
+        }
+
+        .toggle-switch.active::after {
+            transform: translateX(25px);
+        }
+
+        .setting-arrow {
+            color: #718096;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .profile-info h3 {
+            color: #2d3748;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .profile-info p {
+            color: #718096;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Top Navigation -->
+        <div class="top-nav">
+            <div class="nav-title">📊 Asturi Report</div>
+            <div class="nav-buttons">
+                <a href="index.html" class="nav-btn">Summary</a>
+                <a href="detail.html" class="nav-btn">Details</a>
+                <a href="other.html" class="nav-btn">Amounts</a>
+                <a href="setting.html" class="nav-btn active">Settings</a>
+            </div>
+        </div>
+
+        <!-- Page Content -->
+        <div class="page-content">
+            <h1 class="page-title">Settings</h1>
+
+            <div class="card">
+                <div class="user-profile">
+                    <div class="profile-avatar">AS</div>
+                    <div class="profile-info">
+                        <h3>Asturi User</h3>
+                        <p>Premium Account</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    🔔 Notifications
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <div class="setting-label">Push Notifications</div>
+                        <div class="setting-value">Receive alerts for important updates</div>
+                    </div>
+                    <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <div class="setting-label">Email Reports</div>
+                        <div class="setting-value">Daily summary via email</div>
+                    </div>
+                    <div class="toggle-switch" onclick="toggleSwitch(this)"></div>
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <div class="setting-label">SMS Alerts</div>
+                        <div class="setting-value">Critical alerts via SMS</div>
+                    </div>
+                    <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <div class="setting-label">Price Alerts</div>
+                        <div class="setting-value">Notify when prices change significantly</div>
+                    </div>
+                    <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    📱 App Preferences
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <div class="setting-label">Currency</div>
+                        <div class="setting-value">USD - US Dollar</div>
+                    </div>
+                    <div class="setting-arrow">›</div>
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <div class="setting-label">Date Format</div>
+                        <div class="setting-value">MM/DD/YYYY</div>
+                    </div>
+                    <div class="setting-arrow">›</div>
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <div class="setting-label">Refresh Interval</div>
+                        <div class="setting-value">Every 5 minutes</div>
+                    </div>
+                    <div class="setting-arrow">›</div>
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <div class="setting-label">Theme</div>
+                        <div class="setting-value">Light Mode</div>
+                    </div>
+                    <div class="setting-arrow">›</div>
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <div class="setting-label">Language</div>
+                        <div class="setting-value">English</div>
+                    </div>
+                    <div class="setting-arrow">›</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    🔒 Security
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <div class="setting-label">Biometric Login</div>
+                        <div class="setting-value">Use fingerprint or Face ID</div>
+                    </div>
+                    <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <div class="setting-label">Auto Lock</div>
+                        <div class="setting-value">Lock after 5 minutes</div>
+                    </div>
+                    <div class="setting-arrow">›</div>
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <div class="setting-label">Two-Factor Auth</div>
+                        <div class="setting-value">Additional security layer</div>
+                    </div>
+                    <div class="toggle-switch" onclick="toggleSwitch(this)"></div>
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <div class="setting-label">PIN Code</div>
+                        <div class="setting-value">Set up 4-digit PIN</div>
+                    </div>
+                    <div class="setting-arrow">›</div>
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <div class="setting-label">Session Timeout</div>
+                        <div class="setting-value">15 minutes</div>
+                    </div>
+                    <div class="setting-arrow">›</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    📊 Data & Privacy
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <div class="setting-label">Data Sync</div>
+                        <div class="setting-value">Sync across all devices</div>
+                    </div>
+                    <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <div class="setting-label">Analytics</div>
+                        <div class="setting-value">Help improve app performance</div>
+                    </div>
+                    <div class="toggle-switch" onclick="toggleSwitch(this)"></div>
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <div class="setting-label">Export Data</div>
+                        <div class="setting-value">Download your financial data</div>
+                    </div>
+                    <div class="setting-arrow">›</div>
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <div class="setting-label">Clear Cache</div>
+                        <div class="setting-value">Free up storage space</div>
+                    </div>
+                    <div class="setting-arrow">›</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    ℹ️ About & Support
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <div class="setting-label">App Version</div>
+                        <div class="setting-value">v2.1.4</div>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <div class="setting-label">Last Updated</div>
+                        <div class="setting-value">August 26, 2025</div>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <div class="setting-label">Support Center</div>
+                        <div class="setting-value">Contact customer service</div>
+                    </div>
+                    <div class="setting-arrow">›</div>
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <div class="setting-label">Privacy Policy</div>
+                        <div class="setting-value">View our privacy terms</div>
+                    </div>
+                    <div class="setting-arrow">›</div>
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <div class="setting-label">Terms of Service</div>
+                        <div class="setting-value">Legal terms and conditions</div>
+                    </div>
+                    <div class="setting-arrow">›</div>
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <div class="setting-label">Rate App</div>
+                        <div class="setting-value">Leave a review on App Store</div>
+                    </div>
+                    <div class="setting-arrow">›</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSwitch(element) {
+            element.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

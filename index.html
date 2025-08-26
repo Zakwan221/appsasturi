@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asturi Report - Summary</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 414px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        /* Top Navigation */
+        .top-nav {
+            background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+            color: white;
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-title {
+            font-size: 20px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-around;
+            gap: 5px;
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 8px 12px;
+            border: none;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .nav-btn.active {
+            background: white;
+            color: #2d3748;
+            font-weight: 600;
+        }
+
+        /* Page Content */
+        .page-content {
+            padding: 20px;
+            min-height: calc(100vh - 140px);
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(66, 153, 225, 0.3);
+        }
+
+        .welcome-greeting {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .welcome-date {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Notification Bar */
+        .notification-bar {
+            background: linear-gradient(135deg, #38a169 0%, #2f8e5c 100%);
+            color: white;
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.5s ease-out;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .notification-bar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(56, 161, 105, 0.3);
+        }
+
+        .notification-bar.warning {
+            background: linear-gradient(135deg, #ecc94b 0%, #d69e2e 100%);
+        }
+
+        .notification-bar.error {
+            background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%);
+        }
+
+        .notification-icon {
+            font-size: 16px;
+        }
+
+        .notification-text {
+            font-size: 13px;
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .notification-close {
+            font-size: 18px;
+            cursor: pointer;
+            opacity: 0.8;
+        }
+
+        .notification-close:hover {
+            opacity: 1;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+        }
+
+        .card-header {
+            font-size: 16px;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .summary-item {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .summary-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .summary-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .profit {
+            color: #38a169;
+        }
+
+        .loss {
+            color: #e53e3e;
+        }
+
+        .neutral {
+            color: #4a5568;
+        }
+
+        .summary-label {
+            font-size: 12px;
+            color: #718096;
+            font-weight: 500;
+        }
+
+        /* Detail Items */
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-info h4 {
+            font-size: 16px;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+
+        .detail-info p {
+            font-size: 12px;
+            color: #718096;
+        }
+
+        .detail-amount {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* Quick Stats */
+        .quick-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .stat-item {
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-value {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #718096;
+        }
+
+        /* Status Indicators */
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        .status-profit { background: #38a169; }
+        .status-loss { background: #e53e3e; }
+        .status-pending { background: #ecc94b; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Top Navigation -->
+        <div class="top-nav">
+            <div class="nav-title">📊 Asturi Report</div>
+            <div class="nav-buttons">
+                <a href="index.html" class="nav-btn active">Summary</a>
+                <a href="detail.html" class="nav-btn">Details</a>
+                <a href="other.html" class="nav-btn">Amounts</a>
+                <a href="setting.html" class="nav-btn">Settings</a>
+            </div>
+        </div>
+
+        <!-- Page Content -->
+        <div class="page-content">
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <div class="welcome-greeting">Welcome back, Asturi User! 👋</div>
+                <div class="welcome-date" id="currentDate">Tuesday, August 26, 2025</div>
+            </div>
+
+            <!-- Notification Bar -->
+            <div class="notification-bar" id="notification">
+                <span class="notification-icon">🔔</span>
+                <span class="notification-text">Your monthly report is ready for review. Rental income up 12% this month!</span>
+                <span class="notification-close" onclick="closeNotification()">&times;</span>
+            </div>
+
+            <h1 class="page-title">Financial Overview</h1>
+            
+            <!-- Main Summary Cards -->
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="summary-value profit">+RM42,680</div>
+                    <div class="summary-label">Total Income</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-value loss">-RM26,570</div>
+                    <div class="summary-label">Total Expenses</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-value neutral">RM69,250</div>
+                    <div class="summary-label">Total Amount</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-value profit">+RM16,110</div>
+                    <div class="summary-label">Net Balance</div>
+                </div>
+            </div>
+
+            <!-- Rental Properties Summary -->
+            <div class="card">
+                <div class="card-header">
+                    🏢 Rental Properties Summary
+                </div>
+                <div class="quick-stats">
+                    <div class="stat-item">
+                        <div class="stat-value profit">7</div>
+                        <div class="stat-label">Profitable</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value loss">2</div>
+                        <div class="stat-label">Loss Making</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value neutral">9</div>
+                        <div class="stat-label">Total Properties</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value neutral">89%</div>
+                        <div class="stat-label">Avg Occupancy</div>
+                    </div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-info">
+                        <h4><span class="status-indicator status-profit"></span>Top Performer</h4>
+                        <p>Rental Bangi</p>
+                    </div>
+                    <div class="detail-amount profit">+RM6,580</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-info">
+                        <h4><span class="status-indicator status-loss"></span>Needs Attention</h4>
+                        <p>Jalan Kuching - Blok 3A</p>
+                    </div>
+                    <div class="detail-amount loss">-RM890</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-info">
+                        <h4>Total Rental Income</h4>
+                        <p>All properties combined</p>
+                    </div>
+                    <div class="detail-amount profit">+RM15,230</div>
+                </div>
+            </div>
+
+            <!-- Amount Categories Summary -->
+            <div class="card">
+                <div class="card-header">
+                    💰 Amount Categories Summary
+                </div>
+                <div class="detail-item">
+                    <div class="detail-info">
+                        <h4><span class="status-indicator status-profit"></span>Primary Income</h4>
+                        <p>Summary Salary</p>
+                    </div>
+                    <div class="detail-amount profit">+RM28,450</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-info">
+                        <h4><span class="status-indicator status-loss"></span>Major Expense</h4>
+                        <p>Summary Expenses</p>
+                    </div>
+                    <div class="detail-amount loss">-RM12,340</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-info">
+                        <h4><span class="status-indicator status-loss"></span>Vehicle Costs</h4>
+                        <p>Maintenance + Insurance</p>
+                    </div>
+                    <div class="detail-amount loss">-RM7,450</div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="card">
+                <div class="card-header">
+                    🔄 Recent Activity
+                </div>
+                <div class="detail-item">
+                    <div class="detail-info">
+                        <h4>Latest Update</h4>
+                        <p>2 hours ago</p>
+                    </div>
+                    <div class="detail-amount neutral">Rental Payment Received</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-info">
+                        <h4>System Status</h4>
+                        <p>All systems operational</p>
+                    </div>
+                    <div class="detail-amount profit">✓ Online</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-info">
+                        <h4>Next Report Due</h4>
+                        <p>September 1, 2025</p>
+                    </div>
+                    <div class="detail-amount neutral">In 6 days</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set current date
+        function updateCurrentDate() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('en-US', options);
+        }
+
+        // Close notification
+        function closeNotification() {
+            const notification = document.getElementById('notification');
+            notification.style.animation = 'slideOut 0.3s ease-in forwards';
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 300);
+        }
+
+        // Add slideOut animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideOut {
+                from {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+                to {
+                    opacity: 0;
+                    transform: translateY(-20px);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Cycle through different notifications
+        const notifications = [
+            {
+                icon: '🔔',
+                text: 'Your monthly report is ready for review. Rental income up 12% this month!',
+                type: ''
+            },
+            {
+                icon: '⚠️',
+                text: 'Vehicle maintenance due for company car. Schedule service appointment.',
+                type: 'warning'
+            },
+            {
+                icon: '💰',
+                text: 'New rental payment received from Bangi property - RM2,850',
+                type: ''
+            },
+            {
+                icon: '📊',
+                text: 'Q3 financial summary shows 15% improvement over last quarter',
+                type: ''
+            }
+        ];
+
+        let currentNotificationIndex = 0;
+
+        function showNextNotification() {
+            const notification = document.getElementById('notification');
+            const currentNotif = notifications[currentNotificationIndex];
+            
+            // Update notification content
+            notification.querySelector('.notification-icon').textContent = currentNotif.icon;
+            notification.querySelector('.notification-text').textContent = currentNotif.text;
+            
+            // Update notification type
+            notification.className = 'notification-bar';
+            if (currentNotif.type) {
+                notification.classList.add(currentNotif.type);
+            }
+            
+            // Show notification if hidden
+            notification.style.display = 'flex';
+            notification.style.animation = 'slideIn 0.5s ease-out';
+            
+            currentNotificationIndex = (currentNotificationIndex + 1) % notifications.length;
+        }
+
+        // Simulate real-time data updates
+        setInterval(() => {
+            // Random small updates to make the app feel live
+            const profitElements = document.querySelectorAll('.profit');
+            if(profitElements.length > 0) {
+                // Subtle animation to show data freshness
+                profitElements.forEach(el => {
+                    el.style.opacity = '0.7';
+                    setTimeout(() => {
+                        el.style.opacity = '1';
+                    }, 200);
+                });
+            }
+        }, 30000); // Every 30 seconds
+
+        // Change notification every 45 seconds
+        setInterval(() => {
+            const notification = document.getElementById('notification');
+            if (notification.style.display !== 'none') {
+                showNextNotification();
+            }
+        }, 45000); // Every 45 seconds
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCurrentDate();
+        });
+    </script>
+</body>
+</html>
